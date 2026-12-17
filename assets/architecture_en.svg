@@ -1,0 +1,75 @@
+<svg width="760" height="280" viewBox="0 0 760 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Experimental setup: Classic [CLS], Prompted [CLS], and [MASK] ATP comparison">
+  <rect x="1" y="1" width="758" height="278" rx="8" fill="#FFFFFF" stroke="#E3E3E8" stroke-width="1.5"/>
+
+  <!-- Track 1: Classic [CLS] -->
+  <text x="24" y="28" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="600" fill="#55586A">1. CLASSIC [CLS]</text>
+  <rect x="24" y="38" width="142" height="44" rx="6" fill="#F5F5F7" stroke="#E3E3E8"/>
+  <text x="95" y="57" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12.5" font-weight="600" fill="#1A1A1F">[CLS] + Text</text>
+  <text x="95" y="73" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11" fill="#55586A">No task instruction</text>
+
+  <path d="M174 60h22m-6-5l6 5-6 5" fill="none" stroke="#C9CBDA" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <rect x="204" y="38" width="148" height="44" rx="6" fill="#F5F5F7" stroke="#E3E3E8"/>
+  <text x="278" y="57" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12.5" font-weight="600" fill="#1A1A1F">Encoder Backbone</text>
+  <text x="278" y="73" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11" fill="#55586A">Produces sentence summary</text>
+
+  <path d="M360 60h22m-6-5l6 5-6 5" fill="none" stroke="#C9CBDA" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <rect x="390" y="38" width="174" height="44" rx="6" fill="#FFFFFF" stroke="#C9CBDA" stroke-dasharray="4 3"/>
+  <text x="477" y="57" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12.5" font-weight="600" fill="#1A1A1F">Fresh Classification Head</text>
+  <text x="477" y="73" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11" fill="#55586A">Random init, 3 classes</text>
+
+  <path d="M572 60h22m-6-5l6 5-6 5" fill="none" stroke="#C9CBDA" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <rect x="602" y="38" width="134" height="44" rx="6" fill="#F5F5F7" stroke="#E3E3E8"/>
+  <text x="669" y="57" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12.5" font-weight="600" fill="#1A1A1F">Class Prediction</text>
+  <text x="669" y="73" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11" fill="#55586A">Unstable in low-data</text>
+
+  <!-- Track 2: Prompted [CLS] -->
+  <text x="24" y="114" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="600" fill="#55586A">2. FAIR CONTROL · PROMPTED [CLS]</text>
+  <rect x="24" y="124" width="142" height="44" rx="6" fill="#F5F5F7" stroke="#E3E3E8"/>
+  <text x="95" y="143" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12.5" font-weight="600" fill="#1A1A1F">Prompt + Text</text>
+  <text x="95" y="159" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11" fill="#55586A">Same input as ATP</text>
+
+  <path d="M174 146h22m-6-5l6 5-6 5" fill="none" stroke="#C9CBDA" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <rect x="204" y="124" width="148" height="44" rx="6" fill="#F5F5F7" stroke="#E3E3E8"/>
+  <text x="278" y="143" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12.5" font-weight="600" fill="#1A1A1F">Encoder Backbone</text>
+  <text x="278" y="159" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11" fill="#55586A">Reads task context</text>
+
+  <path d="M360 146h22m-6-5l6 5-6 5" fill="none" stroke="#C9CBDA" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <rect x="390" y="124" width="174" height="44" rx="6" fill="#FFFFFF" stroke="#C9CBDA" stroke-dasharray="4 3"/>
+  <text x="477" y="143" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12.5" font-weight="600" fill="#1A1A1F">Fresh Classification Head</text>
+  <text x="477" y="159" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11" fill="#55586A">Head still from scratch</text>
+
+  <path d="M572 146h22m-6-5l6 5-6 5" fill="none" stroke="#C9CBDA" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <rect x="602" y="124" width="134" height="44" rx="6" fill="#F5F5F7" stroke="#E3E3E8"/>
+  <text x="669" y="143" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12.5" font-weight="600" fill="#1A1A1F">Gap Narrows</text>
+  <text x="669" y="159" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11" fill="#55586A">Isolates prompt effect</text>
+
+  <!-- Track 3: [MASK] (ATP) -->
+  <text x="24" y="200" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="600" fill="#E5533A">3. PAPER METHOD · [MASK] (ATP)</text>
+  <rect x="24" y="210" width="142" height="44" rx="6" fill="#F5F5F7" stroke="#E3E3E8"/>
+  <text x="95" y="229" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12.5" font-weight="600" fill="#1A1A1F">Prompt + [MASK]</text>
+  <text x="95" y="245" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11" fill="#55586A">Single-blank template</text>
+
+  <path d="M174 232h22m-6-5l6 5-6 5" fill="none" stroke="#E5533A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <rect x="204" y="210" width="148" height="44" rx="6" fill="#F5F5F7" stroke="#E3E3E8"/>
+  <text x="278" y="229" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12.5" font-weight="600" fill="#1A1A1F">Encoder Backbone</text>
+  <text x="278" y="245" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11" fill="#55586A">Bidirectional context</text>
+
+  <path d="M360 232h22m-6-5l6 5-6 5" fill="none" stroke="#E5533A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <rect x="390" y="210" width="174" height="44" rx="6" fill="#FEF2F0" stroke="#E5533A"/>
+  <text x="477" y="229" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12.5" font-weight="600" fill="#C2412B">Pretrained MLM Head</text>
+  <text x="477" y="245" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11" fill="#55586A">Kept from pretraining</text>
+
+  <path d="M572 232h22m-6-5l6 5-6 5" fill="none" stroke="#E5533A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <rect x="602" y="210" width="134" height="44" rx="6" fill="#1E2142" stroke="#1E2142"/>
+  <text x="669" y="229" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12.5" font-weight="600" fill="#FFFFFF">sil / kal / yorum</text>
+  <text x="669" y="245" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11" fill="#C9CBDA">Single-pass token</text>
+</svg>

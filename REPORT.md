@@ -10,9 +10,9 @@ Bu çalışma, `arXiv:2502.03793` makalesindeki **Answer Token Prediction (ATP)*
 
 Toplam **204 GPU eğitim koşusu** (Kaggle 2×Tesla T4, FP16), **4 donmuş embedding sondası** ve **4 ayarlı TF-IDF tabanı** sonucunda öne çıkan 5 bulgu:
 
-1. **Az Veride (`k=16, 32`) `[MASK]` ATP, Standart `[CLS]`'yi Anlamlı Şekilde Geçiyor:**
-   - `wiki_stance_tr` (`k=32`, seed=42): `ModernBERT-TR` `ATP(word_tr)` vs. `[CLS]` farkı **Δ = +0.2477 Macro-F1** (`p = 0.0000`, 5 seed ortalaması `0.5910 ± 0.0497` vs. `0.5206 ± 0.1232`). `BERTurk` üzerinde `[CLS]` bazı seed'lerde çökerken (`0.3428 ± 0.1783`), `ATP(word_tr)` kararlı kaldı (`0.5928 ± 0.0518`).
-   - `polistance_tr` (`k=32`, seed=42): `ATP(word_tr)` vs. `[CLS]` farkı **Δ = +0.0665 Macro-F1** (`p = 0.0000`; 5 seed ortalaması `k=16` için `0.7046` vs. `0.6616`).
+1. **Az Veride (`k=16, 32`) `[MASK]` ATP, Standart `[CLS]`'yi Geçiyor:**
+   - `wiki_stance_tr` (`k=32`, 5 tohum ortalaması): `ModernBERT-TR` `ATP(word_tr)` **`0.5910 ± 0.0497`** vs. `[CLS]` `0.5206 ± 0.1232` (tek tohum `seed=42` eşli bootstrap: `Δ = +0.2477, p = 0.0000`). `BERTurk` üzerinde `[CLS]` bazı tohumlarda çökerken (`0.3428 ± 0.1783`), `ATP(word_tr)` kararlı kaldı (`0.5928 ± 0.0518`).
+   - `polistance_tr`: `ModernBERT-TR` `ATP(word_tr)` 5 tohum ortalaması `k=16`'da **`0.7046`** vs. `0.6616`, `k=32`'de **`0.7424`** vs. `0.7053` (`seed=42` eşli bootstrap `k=32`: `Δ = +0.0665, p = 0.0000`).
 2. **Ancak Girdi Eşitleme (`prompted_cls`) Kazancın Önemli Kısmını Açıklıyor (Dürüst Ablasyon):**
    - `[CLS]` modeline ATP ile aynı Türkçe talimat öneki verildiğinde (`prompted_cls`), `polistance_tr` (`k=32`) skoru `0.7053 → 0.7616` (seed=42 `Δ = +0.0559, p = 0.0000`), `wiki_stance_tr` (`k=32`) skoru `0.5206 → 0.5791` düzeyine sıçradı. Yani az-veri avantajının bir bölümü MLM başlığından değil, **görev tanımının metne açık talimat olarak verilmesinden** kaynaklanmaktadır.
 3. **Tam Veride (`full`) `[CLS]` ve ATP Yakınsıyor:**
@@ -20,8 +20,8 @@ Toplam **204 GPU eğitim koşusu** (Kaggle 2×Tesla T4, FP16), **4 donmuş embed
    - `polistance_tr` (`full`): `CLS` (`0.8290 ± 0.0032`) ile `ATP(word_tr)` (`0.8316 ± 0.0026`) istatistiksel olarak eşittir (`p = 0.8748`).
 4. **Donmuş `BERTurk` Embedding + L2 LogReg Güçlü Bir Rakip:**
    - Hiç ağırlık güncellemeden donmuş `BERTurk` ortalama havuzlama + ayarlı L2 `LogisticRegression`, `polistance_tr` `k=16` (`0.7064 ± 0.0234`) ve `k=32` (`0.7227 ± 0.0093`) rejimlerinde ince ayarlı `ModernBERT-TR [CLS]`'yi (`0.6616` / `0.7053`) geçmiştir.
-5. **%80 ATP + %20 MLM Yardımcı Kaybı (`arXiv:2502.03793`) ve Anlamlı Türkçe Verbalizer:**
-   - `polistance_tr` üzerinde `%20 MLM` eklemek `k=32`'de varyansı 4 kat düşürüp ortalamayı `0.7424 ± 0.0447 → 0.7698 ± 0.0105`'e, tam veride ise çalışmanın en yüksek skoru olan **`0.8361 ± 0.0011`** (`Acc = 0.8424`) düzeyine çıkarmıştır.
+5. **%80 ATP + %20 Standart MLM Yardımcı Kaybı ve Anlamlı Türkçe Verbalizer:**
+   - `polistance_tr` üzerinde `%20` standart maskeli dil modeli kaybı (`mlm_aux_weight=0.2, mlm_mask_prob=0.15`, makaledeki sahte `[MASK]` hatasından farklı olarak) eklemek `k=32`'de varyansı 4 kat düşürüp ortalamayı `0.7424 ± 0.0447 → 0.7698 ± 0.0105`'e, tam veride ise çalışmanın en yüksek skoru olan **`0.8361 ± 0.0011`** (`Acc = 0.8424`) düzeyine çıkarmıştır.
    - `TabiBERT` ve `BERTurk`'te anlamlı Türkçe kelimeler (`sil/kal/yorum`), keyfî harf etiketlerine (`A/B/C`) kıyasla `k=32`'de **+13 puan** avantaj sağlamıştır (`0.6321` vs. `0.4932`; `0.5928` vs. `0.4616`).
 
 ---

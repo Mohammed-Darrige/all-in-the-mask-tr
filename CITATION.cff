@@ -1,11 +1,12 @@
 cff-version: 1.2.0
-message: "Bu kodu veya deney sonuçlarını kullanırsanız lütfen aşağıdaki şekilde atıf yapın."
+message: "If you use this code or experimental results, please cite it as below."
 title: "Turkish Stance Detection Replication of It's All in The [MASK]"
 type: software
+repository-code: "https://github.com/Mohammed-Darrige/all-in-the-mask-tr"
 authors:
   - family-names: "Darrige"
     given-names: "Mohammed"
-    affiliation: "Fırat Üniversitesi — DİYAK AR-GE"
+    affiliation: "Fırat University — DİYAK R&D"
     email: "240291602@firat.edu.tr"
 license: MIT
 date-released: "2026-12-16"

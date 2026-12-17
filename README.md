@@ -84,9 +84,14 @@ pytest -v tests/test_pipeline.py
 ```
 
 <details>
-<summary>Tüm deney matrisini yeniden çalıştırma komutları</summary>
+<summary>Docker ve tüm deney matrisini çalıştırma komutları</summary>
 
 ```bash
+# Çevrimdışı testleri Docker içinde çalıştır
+docker build -t all-in-the-mask-tr .
+docker run --rm all-in-the-mask-tr
+
+# Tüm deney matrisini yeniden çalıştır
 python scripts/run_baseline.py --dataset all
 python scripts/run_frozen_baseline.py --dataset all
 python scripts/run_lr_sweep.py --dataset all
