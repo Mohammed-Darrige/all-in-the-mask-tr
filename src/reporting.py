@@ -3,7 +3,9 @@
 from __future__ import annotations
 
 import json
+import math
 import random
+import re
 import statistics
 from collections import defaultdict
 from pathlib import Path
@@ -247,7 +249,8 @@ def plot_learning_curves(
     out_dir: Path,
 ) -> list[Path]:
     """Generate Macro-F1 vs few-shot k PNG plots for each dataset."""
-    out_dir.mkdir(parents=True, exist_ok=True)
+    resolved_out = out_dir.resolve()
+    resolved_out.mkdir(parents=True, exist_ok=True)
     datasets = sorted({r["dataset"] for r in summary_rows})
     created: list[Path] = []
     tfidf_map = baselines.get("tfidf", {})
@@ -256,7 +259,7 @@ def plot_learning_curves(
     for ds in datasets:
         ds_rows = [
             r for r in summary_rows
-            if r["dataset"] == ds and "modernbert" in r["model_id"].lower() and r["mlm_aux_weight"] == 0.0
+            if r["dataset"] == ds and "modernbert" in r["model_id"].lower() and math.isclose(float(r["mlm_aux_weight"]), 0.0, abs_tol=1e-9)
         ]
         series: dict[str, list[dict[str, Any]]] = defaultdict(list)
         for r in ds_rows:
@@ -310,7 +313,10 @@ def plot_learning_curves(
         ax.legend(fontsize=8)
         fig.tight_layout()
 
-        out_file = out_dir / f"learning_curve_{ds}.png"
+        safe_ds = re.sub(r"[^A-Za-z0-9_-]", "_", str(ds))
+        out_file = (resolved_out / f"learning_curve_{safe_ds}.png").resolve()
+        if not out_file.is_relative_to(resolved_out):
+            raise ValueError(f"Unsafe plot path: {out_file}")
         fig.savefig(out_file, dpi=150)
         plt.close(fig)
         created.append(out_file)
