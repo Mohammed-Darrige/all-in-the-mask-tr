@@ -1,0 +1,94 @@
+# Hardened experiment configuration for Turkish Stance Detection (ATP vs. Fair Baselines)
+
+paths:
+  raw_dir: "data/raw"
+  processed_dir: "data/processed"
+  results_dir: "results"
+
+models:
+  modernbert_tr: "ytu-ce-cosmos/modernbert-tr-base"
+  tabibert: "boun-tabilab/TabiBERT"
+  berturk: "dbmdz/bert-base-turkish-cased"
+
+datasets:
+  wiki_stance_tr:
+    source_urls:
+      train: "https://huggingface.co/datasets/copenlu/wiki-stance/resolve/main/tr-train.tsv"
+      val: "https://huggingface.co/datasets/copenlu/wiki-stance/resolve/main/tr-val.tsv"
+      test: "https://huggingface.co/datasets/copenlu/wiki-stance/resolve/main/tr-test.tsv"
+    labels: ["delete", "keep", "comment"]
+    drop_labels: ["merge"]
+    min_words: 4
+    cv_folds: 5
+    max_length: 384
+    batch_size: 2
+    grad_accum_steps: 8
+    few_shot_k: [16, 32, 64, 128]
+    verbalizers:
+      letter:
+        delete: "A"
+        keep: "B"
+        comment: "C"
+      word_tr:
+        # Single-token in modernbert-tr-base, TabiBERT (context-faithful), and BERTurk!
+        delete: "sil"
+        keep: "kal"
+        comment: "yorum"
+
+  polistance_tr:
+    source_urls:
+      train: "https://raw.githubusercontent.com/ByUnal/polistance-tr/main/data/stance_train.csv"
+      val: "https://raw.githubusercontent.com/ByUnal/polistance-tr/main/data/stance_val.csv"
+      test: "https://raw.githubusercontent.com/ByUnal/polistance-tr/main/data/stance_test.csv"
+    labels: ["favor", "against", "neutral"]
+    label_map:
+      Favor: "favor"
+      Against: "against"
+      Neutral: "neutral"
+    max_length: 160
+    batch_size: 4
+    grad_accum_steps: 4
+    few_shot_k: [16, 32, 64, 128, 256]
+    verbalizers:
+      letter:
+        favor: "A"
+        against: "B"
+        neutral: "C"
+      word_tr:
+        favor: "destek"
+        against: "karşı"
+        neutral: "nötr"
+      word_tr_tabibert:
+        favor: "evet"
+        against: "hayır"
+        neutral: "orta"
+
+training:
+  seeds_few_shot: [42, 43, 44, 45, 46]
+  seeds_large: [42, 43, 44]
+  lr_grid_cls: [3.0e-5, 5.0e-5, 8.0e-5]
+  lr_grid_atp: [2.0e-5, 3.0e-5, 5.0e-5]
+  lr_cls: 5.0e-5
+  lr_atp: 3.0e-5
+  weight_decay: 0.01
+  warmup_ratio: 0.1
+  max_grad_norm: 1.0
+  epochs_few_shot: 12
+  epochs_full: 5
+  patience: 3
+  min_few_shot_steps: 120
+  max_few_shot_epochs: 25
+  few_shot_batch_size: 2
+  mlm_aux_weight: 0.2
+  mlm_mask_prob: 0.15
+  gradient_checkpointing: true
+  num_workers: 0
+
+baseline:
+  kill_gate_macro_f1: 0.85
+  word_ngram_range: [1, 2]
+  char_ngram_range: [3, 5]
+  max_features_word: 25000
+  max_features_char: 35000
+  c_grid: [0.1, 0.5, 1.0, 3.0, 10.0]
+  frozen_c_grid: [0.01, 0.1, 1.0, 3.0, 10.0]

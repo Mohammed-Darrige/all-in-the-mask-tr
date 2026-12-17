@@ -1,0 +1,21 @@
+# Kaggle bundle and local archives
+kaggle_bundle/
+
+# Third-party raw & processed text splits (excluded for KVKK & dataset license compliance)
+data/raw/
+data/processed/*/train.jsonl
+data/processed/*/val.jsonl
+data/processed/*/test.jsonl
+results/error_analysis_samples.json
+
+# Python & test caches
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+
+# OS files
+.DS_Store
+Thumbs.db

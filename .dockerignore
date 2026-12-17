@@ -1,0 +1,12 @@
+.git
+kaggle_bundle/
+data/raw/
+data/processed/*/train.jsonl
+data/processed/*/val.jsonl
+data/processed/*/test.jsonl
+results/error_analysis_samples.json
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/

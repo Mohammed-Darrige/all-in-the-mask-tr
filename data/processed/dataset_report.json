@@ -1,0 +1,137 @@
+{
+  "polistance_tr": {
+    "dropped": {
+      "empty_text": 0,
+      "unmapped_label": 0
+    },
+    "dedup": {
+      "removed_train_eval_overlap": 0,
+      "removed_train_internal_dups": 3
+    },
+    "splits": {
+      "train": {
+        "count": 6056,
+        "label_counts": {
+          "against": 2179,
+          "neutral": 1642,
+          "favor": 2235
+        },
+        "word_length": {
+          "min": 1,
+          "median": 10.0,
+          "mean": 12.59,
+          "p95": 33,
+          "max": 44
+        }
+      },
+      "val": {
+        "count": 674,
+        "label_counts": {
+          "favor": 249,
+          "against": 242,
+          "neutral": 183
+        },
+        "word_length": {
+          "min": 1,
+          "median": 10.0,
+          "mean": 12.52,
+          "p95": 31,
+          "max": 40
+        }
+      },
+      "test": {
+        "count": 1189,
+        "label_counts": {
+          "against": 428,
+          "neutral": 322,
+          "favor": 439
+        },
+        "word_length": {
+          "min": 1,
+          "median": 11.0,
+          "mean": 12.91,
+          "p95": 32,
+          "max": 41
+        }
+      }
+    },
+    "leakage": {
+      "train_val_overlap": 0,
+      "train_test_overlap": 0,
+      "val_test_overlap": 0
+    },
+    "targets": {}
+  },
+  "wiki_stance_tr": {
+    "dropped": {
+      "empty_text": 0,
+      "too_short_junk": 20,
+      "dropped_class_merge": 21,
+      "unexpected_label": 0
+    },
+    "dedup": {
+      "removed_train_eval_overlap": 0,
+      "removed_train_internal_dups": 0
+    },
+    "cv_folds": 5,
+    "splits": {
+      "train": {
+        "count": 655,
+        "label_counts": {
+          "comment": 155,
+          "delete": 321,
+          "keep": 179
+        },
+        "word_length": {
+          "min": 4,
+          "median": 31.0,
+          "mean": 43.47,
+          "p95": 125,
+          "max": 299
+        }
+      },
+      "val": {
+        "count": 44,
+        "label_counts": {
+          "keep": 19,
+          "delete": 11,
+          "comment": 14
+        },
+        "word_length": {
+          "min": 5,
+          "median": 39.0,
+          "mean": 51.95,
+          "p95": 142,
+          "max": 176
+        }
+      },
+      "test": {
+        "count": 190,
+        "label_counts": {
+          "keep": 54,
+          "delete": 82,
+          "comment": 54
+        },
+        "word_length": {
+          "min": 4,
+          "median": 33.0,
+          "mean": 47.86,
+          "p95": 135,
+          "max": 292
+        }
+      }
+    },
+    "leakage": {
+      "train_val_overlap": 0,
+      "train_test_overlap": 0,
+      "val_test_overlap": 0
+    },
+    "targets": {
+      "unique_train_topics": 576,
+      "unique_val_topics": 44,
+      "unique_test_topics": 185,
+      "test_unseen_topic_records": 135,
+      "test_unseen_topic_ratio": 0.7105
+    }
+  }
+}
