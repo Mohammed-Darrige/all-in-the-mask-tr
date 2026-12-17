@@ -3,11 +3,12 @@
 **Türkçe** · 👉 [Read in English](README.en.md)
 
 <p>
-  <a href="https://github.com/Mohammed-Darrige/all-in-the-mask-tr/actions/workflows/ci.yml"><img height="20" src="https://github.com/Mohammed-Darrige/all-in-the-mask-tr/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
-  <a href="https://arxiv.org/abs/2502.03793"><img height="20" src="https://img.shields.io/badge/arXiv-2502.03793-b31b1b?style=flat-square&labelColor=1E2142" alt="arXiv"></a>
-  <a href="LICENSE"><img height="20" src="https://img.shields.io/badge/License-MIT-55586A?style=flat-square&labelColor=1E2142" alt="License: MIT"></a>
-  <a href="requirements.txt"><img height="20" src="https://img.shields.io/badge/Python-3.10%2B-55586A?style=flat-square&labelColor=1E2142" alt="Python 3.10+"></a>
   <a href="https://github.com/diyak-firat"><img height="20" src="https://img.shields.io/badge/D%C4%B0YAK-AR--GE-E5533A?style=flat-square&labelColor=1E2142" alt="DİYAK AR-GE"></a>
+  <a href="https://arxiv.org/abs/2502.03793"><img height="20" src="https://img.shields.io/badge/arXiv-2502.03793-b31b1b?style=flat-square&labelColor=1E2142" alt="arXiv"></a>
+  <a href="requirements.txt"><img height="20" src="https://img.shields.io/badge/Python-3.11%2B-55586A?style=flat-square&labelColor=1E2142" alt="Python 3.11+"></a>
+  <a href="LICENSE"><img height="20" src="https://img.shields.io/badge/License-MIT-55586A?style=flat-square&labelColor=1E2142" alt="License: MIT"></a>
+  <a href="https://github.com/Mohammed-Darrige/all-in-the-mask-tr/actions/workflows/ci.yml"><img height="20" src="https://img.shields.io/github/actions/workflow/status/Mohammed-Darrige/all-in-the-mask-tr/ci.yml?branch=main&label=CI&style=flat-square&labelColor=1E2142" alt="CI"></a>
+  <a href="https://sonarcloud.io/summary/new_code?id=Mohammed-Darrige_all-in-the-mask-tr"><img height="20" src="https://img.shields.io/sonar/quality_gate/Mohammed-Darrige_all-in-the-mask-tr?server=https%3A%2F%2Fsonarcloud.io&label=Quality%20Gate&style=flat-square&labelColor=1E2142" alt="Quality Gate"></a>
 </p>
 
 Clavié, Cooper ve Warner (2025) tarafından yayımlanan [**It's All in The [MASK]**](https://arxiv.org/abs/2502.03793) çalışmasındaki **Cevap Tokenı Tahmini (ATP)** yönteminin Türkçe duruş tespiti üzerindeki deneysel incelemesi ve ablasyonları. Çalışmayı [DİYAK AR-GE](https://github.com/diyak-firat) makale inceleme serisi için hazırladığım eleştirel Türkçe özetle birlikte yürüttüm.
@@ -20,9 +21,13 @@ Orijinal makale 20 milyon İngilizce örnekle talimat ön-eğitimi yapmıştı. 
 
 ## Öğrenme eğrileri
 
-| Wiki-Stance-TR (Konu dışı genelleme: %71) | PoliStance-TR |
-| :---: | :---: |
-| ![Wiki-Stance-TR Öğrenme Eğrisi](assets/learning_curve_wiki_stance_tr.svg) | ![PoliStance-TR Öğrenme Eğrisi](assets/learning_curve_polistance_tr.svg) |
+**Wiki-Stance-TR** (test örneklerinin %71'i eğitimde görülmemiş konulardan gelir)
+
+![Wiki-Stance-TR Öğrenme Eğrisi](assets/learning_curve_wiki_stance_tr.svg)
+
+**PoliStance-TR** (6.056 eğitim · 1.189 test)
+
+![PoliStance-TR Öğrenme Eğrisi](assets/learning_curve_polistance_tr.svg)
 
 ## Ana sonuçlar (Test Macro-F1)
 
