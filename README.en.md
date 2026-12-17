@@ -3,7 +3,7 @@
 👉 [Türkçe oku](README.md) · **English**
 
 <p>
-  <a href="https://github.com/diyak-firat"><img height="20" src="https://img.shields.io/badge/D%C4%B0YAK-AR--GE-E5533A?style=flat-square&labelColor=1E2142" alt="DİYAK AR-GE"></a>
+  <a href="https://github.com/diyak-firat"><img height="20" src="https://img.shields.io/badge/D%C4%B0YAK-R%26D-E5533A?style=flat-square&labelColor=1E2142" alt="DİYAK R&D"></a>
   <a href="https://arxiv.org/abs/2502.03793"><img height="20" src="https://img.shields.io/badge/arXiv-2502.03793-b31b1b?style=flat-square&labelColor=1E2142" alt="arXiv"></a>
   <a href="requirements.txt"><img height="20" src="https://img.shields.io/badge/Python-3.11%2B-55586A?style=flat-square&labelColor=1E2142" alt="Python 3.11+"></a>
   <a href="LICENSE"><img height="20" src="https://img.shields.io/badge/License-MIT-55586A?style=flat-square&labelColor=1E2142" alt="License: MIT"></a>
@@ -17,17 +17,17 @@ The original paper pre-tuned on 20M English FLAN examples. Without a 20M Turkish
 
 ## Experimental setup
 
-![Experimental Setup: Classic CLS, Prompted CLS, and MASK ATP](assets/architecture.svg)
+![Experimental Setup: Classic CLS, Prompted CLS, and MASK ATP](assets/architecture_en.svg)
 
 ## Learning curves
 
 **Wiki-Stance-TR** (71% unseen topics in test)
 
-![Wiki-Stance-TR Learning Curve](assets/learning_curve_wiki_stance_tr.svg)
+![Wiki-Stance-TR Learning Curve](assets/learning_curve_wiki_stance_tr_en.svg)
 
 **PoliStance-TR** (6,056 train · 1,189 test)
 
-![PoliStance-TR Learning Curve](assets/learning_curve_polistance_tr.svg)
+![PoliStance-TR Learning Curve](assets/learning_curve_polistance_tr_en.svg)
 
 ## Main results (Test Macro-F1)
 
@@ -84,9 +84,14 @@ pytest -v tests/test_pipeline.py
 ```
 
 <details>
-<summary>Full experiment suite commands</summary>
+<summary>Docker and full experiment suite commands</summary>
 
 ```bash
+# Run offline tests in Docker
+docker build -t all-in-the-mask-tr .
+docker run --rm all-in-the-mask-tr
+
+# Run full experiment suite
 python scripts/run_baseline.py --dataset all
 python scripts/run_frozen_baseline.py --dataset all
 python scripts/run_lr_sweep.py --dataset all
@@ -97,7 +102,7 @@ python scripts/summarize_results.py
 
 </details>
 
-Full technical report (Turkish): [`REPORT.md`](REPORT.md) · Summary tables: [`results/summary_table.md`](results/summary_table.md) · Data policy: [`data/README.md`](data/README.md)
+Full technical report (TR): [`REPORT.md`](REPORT.md) · Summary tables (TR): [`results/summary_table.md`](results/summary_table.md) · Data policy (TR): [`data/README.md`](data/README.md)
 
 ## Author & Citation
 
