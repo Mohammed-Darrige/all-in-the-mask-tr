@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import sys
 from pathlib import Path
 
@@ -39,7 +40,7 @@ def _find_run(runs, dataset, model_key_substr, method, verb, mlm_w, k, seed=42):
             and model_key_substr in r["model_id"].lower()
             and r["method"] == method
             and r["verbalizer_mode"] == verb
-            and float(r.get("mlm_aux_weight", 0.0)) == mlm_w
+            and math.isclose(float(r.get("mlm_aux_weight", 0.0)), float(mlm_w), abs_tol=1e-9)
             and str(r["k"]) == str(k)
             and r["seed"] == seed
             and r.get("test_preds") is not None
@@ -51,8 +52,11 @@ def _find_run(runs, dataset, model_key_substr, method, verb, mlm_w, k, seed=42):
 def main(argv: list[str] | None = None) -> None:
     args = parse_args(argv)
     cfg = yaml.safe_load(args.config.read_text(encoding="utf-8"))
+    root_resolved = ROOT.resolve()
     processed_dir = ROOT / cfg["paths"]["processed_dir"]
-    results_dir = args.results_dir or (ROOT / cfg["paths"]["results_dir"])
+    results_dir = (args.results_dir or (ROOT / cfg["paths"]["results_dir"])).resolve()
+    if not results_dir.is_relative_to(root_resolved):
+        raise ValueError("results_dir must reside within the repository root")
 
     runs = load_experiment_results(results_dir)
     baselines = load_baseline_results(results_dir)
