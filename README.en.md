@@ -4,6 +4,7 @@
 
 <p>
   <a href="https://github.com/diyak-firat/.github/blob/main/profile/README.en.md"><img height="20" src="https://img.shields.io/badge/D%C4%B0YAK-R%26D-E5533A?style=flat-square&labelColor=1E2142" alt="DİYAK R&D"></a>
+  <a href="https://huggingface.co/fudiyak"><img height="20" src="https://img.shields.io/badge/Hugging%20Face-fudiyak-FFD21E?style=flat-square&labelColor=1E2142" alt="Hugging Face"></a>
   <a href="https://arxiv.org/abs/2502.03793"><img height="20" src="https://img.shields.io/badge/arXiv-2502.03793-b31b1b?style=flat-square&labelColor=1E2142" alt="arXiv"></a>
   <a href="requirements.txt"><img height="20" src="https://img.shields.io/badge/Python-3.11%2B-55586A?style=flat-square&labelColor=1E2142" alt="Python 3.11+"></a>
   <a href="LICENSE"><img height="20" src="https://img.shields.io/badge/License-MIT-55586A?style=flat-square&labelColor=1E2142" alt="License: MIT"></a>
@@ -67,6 +68,15 @@ All scores are **3-seed or 5-seed means**.
 - **Instruction text closes most of the gap:** Giving `[CLS]` the exact same Turkish task prompt lifts `k=32` from `0.521 → 0.579` on `wiki_stance_tr` and `0.705 → 0.762` on `polistance_tr`.
 - **Both heads converge with full data:** With sufficient labeled examples, `[CLS]` and `[MASK]` match (`0.725` vs `0.720`).
 - **Turkish subword tokenization matters:** `TabiBERT` splits `"nötr"` into two subword tokens, requiring single-token Turkish verbalizers (`evet / hayır / orta`).
+
+## Pretrained checkpoints (Hugging Face)
+
+The best validation Macro-F1 checkpoints (`seed=42`) for both benchmarks are published on [Hugging Face](https://huggingface.co/fudiyak) with exact test-score parity verified:
+
+| Model | Dataset | Objective | Test Macro-F1 | Test Accuracy |
+| :--- | :--- | :--- | :---: | :---: |
+| [`fudiyak/modernbert-tr-polistance-atp`](https://huggingface.co/fudiyak/modernbert-tr-polistance-atp) | `PoliStance-TR` | `[MASK]` ATP + 20% MLM | **`0.8348`** | `0.8402` |
+| [`fudiyak/berturk-wikistance-atp`](https://huggingface.co/fudiyak/berturk-wikistance-atp) | `Wiki-Stance-TR` | `[MASK]` ATP | **`0.7424`** | `0.7579` |
 
 ## Experimental protocol & verification
 
